@@ -15,17 +15,10 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Extract Complete Game ZIP
-        run: |
-          mkdir -p extracted
-          unzip -q Puzzle-World-Kids-Fixed.zip -d extracted
-          cp -a extracted/. .
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -35,6 +28,12 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Extract Game ZIP
+        run: |
+          mkdir -p extracted
+          unzip -q Puzzle-World-Kids-Fixed.zip -d extracted
+          cp -a extracted/. .
 
       - name: Install Dependencies
         run: npm install
