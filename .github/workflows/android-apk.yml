@@ -32,6 +32,20 @@ jobs:
           unzip -q Puzzle-World-Kids-Fixed.zip -d extracted
           cp -a extracted/. .
 
+      - name: Fix Capacitor Configuration
+        run: |
+          rm -f capacitor.config.ts
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.khyali.puzzleworldkids",
+            "appName": "Puzzle World Kids",
+            "webDir": "dist",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+
       - name: Install Dependencies
         run: npm install
 
